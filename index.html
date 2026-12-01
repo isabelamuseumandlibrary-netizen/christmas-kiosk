@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Christmas Countdown</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: url("iml.png") no-repeat center center / cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding-top: 8%;
+      font-family: "Arial Black", sans-serif;
+      overflow: hidden;
+    }
+    .countdown-box {
+      display: flex;
+      gap: 15px;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 16px 26px;
+      border-radius: 16px;
+      border: 3px solid #ffd700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+    .time-unit {
+      text-align: center;
+      color: #ffffff;
+      min-width: 80px;
+    }
+    .number {
+      font-size: 3.2rem;
+      color: #ffd700;
+      line-height: 1;
+    }
+    .label {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="countdown-box">
+    <div class="time-unit">
+      <div class="number" id="days">00</div>
+      <div class="label">Days</div>
+    </div>
+    <div class="time-unit">
+      <div class="number" id="hours">00</div>
+      <div class="label">Hours</div>
+    </div>
+    <div class="time-unit">
+      <div class="number" id="minutes">00</div>
+      <div class="label">Mins</div>
+    </div>
+    <div class="time-unit">
+      <div class="number" id="seconds">00</div>
+      <div class="label">Secs</div>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date(2026, 11, 25, 0, 0, 0).getTime();
+
+    function updateCountdown() {
+      const gap = targetDate - Date.now();
+      if (gap <= 0) {
+        document.querySelector(".countdown-box").innerHTML =
+          "<div class='number' style='font-size:2.5rem;'>MERRY CHRISTMAS!</div>";
+        return;
+      }
+      const d = Math.floor(gap / (1000 * 60 * 60 * 24));
+      const h = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((gap % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(d).padStart(2, "0");
+      document.getElementById("hours").innerText = String(h).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(m).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
